@@ -229,7 +229,7 @@ def check_password():
             </div>
         """, unsafe_allow_html=True)
         with st.form("login_form"):
-            st.markdown("<h4 style='color: #005B31; text-align: center; margin-bottom: 20px; font-weight: 600;'>🔒 ระบบประเมิน HRDD อัจฉริยะ (Simulation)</h4>", unsafe_allow_html=True)
+            st.markdown("<h4 style='color: #005B31; text-align: center; margin-bottom: 20px; font-weight: 600;'>🔒 ระบบประเมิน HRDD อัจฉริยะ</h4>", unsafe_allow_html=True)
             email = st.text_input("อีเมลผู้ใช้งาน (Email)", placeholder="เช่น hrdd-toolkit@gmail.com")
             if email:
                 if email in WHITELIST:
