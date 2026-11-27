@@ -209,7 +209,7 @@ st.markdown("""
 # ==========================================
 if "user_db" not in st.session_state: st.session_state.user_db = {}
 if "current_user" not in st.session_state: st.session_state.current_user = None
-WHITELIST = ["admin@hrdd-toolkit.com", "auditor1@hrdd-toolkit.com", "auditor2@hrdd-toolkit.com", "reviewer@hrdd-toolkit.com", "admin@mahidol.ac.th"]
+WHITELIST = ["hrdd-toolkit@gmail.com", "admin@mahidol.ac.th"]
 
 def check_password():
     if st.session_state.current_user is not None: return True
