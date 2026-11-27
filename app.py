@@ -209,7 +209,7 @@ st.markdown("""
 # ==========================================
 if "user_db" not in st.session_state: st.session_state.user_db = {}
 if "current_user" not in st.session_state: st.session_state.current_user = None
-WHITELIST = ["admin@betagro.com", "somchai@betagro.com", "auditor1@betagro.com", "auditor2@betagro.com", "investor@betagro.com"]
+WHITELIST = ["admin@hrdd-toolkit.com", "auditor1@hrdd-toolkit.com", "auditor2@hrdd-toolkit.com", "reviewer@hrdd-toolkit.com", "admin@mahidol.ac.th"]
 
 def check_password():
     if st.session_state.current_user is not None: return True
@@ -217,19 +217,20 @@ def check_password():
     with col2:
         st.markdown("""
             <div style="text-align: center; margin-top: 60px; margin-bottom: 30px;">
-                <svg width="90" height="90" viewBox="0 0 100 100" style="margin-bottom: 15px; filter: drop-shadow(0 6px 15px rgba(0,91,49,0.15));">
-                    <circle cx="36" cy="38" r="23" fill="#005B31"/>
-                    <circle cx="64" cy="38" r="23" fill="#005B31"/>
-                    <circle cx="50" cy="62" r="23" fill="#005B31"/>
-                    <path d="M 50,42 Q 54,54 62,60 Q 50,56 38,60 Q 46,54 50,42 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                <svg width="90" height="90" viewBox="0 0 100 100" style="margin-bottom: 15px; filter: drop-shadow(0 6px 15px rgba(27,80,161,0.2));">
+                    <!-- Mahidol-inspired shield icon -->
+                    <circle cx="50" cy="50" r="45" fill="#1B50A1"/>
+                    <path d="M50,15 L78,28 L78,55 Q78,78 50,88 Q22,78 22,55 L22,28 Z" fill="#FFFFFF" opacity="0.15"/>
+                    <text x="50" y="58" text-anchor="middle" font-family="Arial" font-weight="800" font-size="22" fill="#FFFFFF">HRDD</text>
+                    <text x="50" y="72" text-anchor="middle" font-family="Arial" font-weight="600" font-size="10" fill="#FFD700">TOOLKIT</text>
                 </svg>
-                <h2 style="color: #005B31; font-family: 'Poppins', sans-serif; font-weight: 800; margin: 0; font-size: 36px;">BETAGRO</h2>
-                <p style="color: #D3A129; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; font-size: 12px; margin-top: 5px;">Enterprise Single Sign-On</p>
+                <h2 style="color: #1B50A1; font-family: 'Poppins', sans-serif; font-weight: 800; margin: 0; font-size: 32px;">HRDD-Toolkit</h2>
+                <p style="color: #666; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 11px; margin-top: 5px;">ระบบบริหารจัดการสิทธิมนุษยชนอัจฉริยะ</p>
             </div>
         """, unsafe_allow_html=True)
         with st.form("login_form"):
             st.markdown("<h4 style='color: #005B31; text-align: center; margin-bottom: 20px; font-weight: 600;'>🔒 ระบบประเมิน HRDD อัจฉริยะ (Simulation)</h4>", unsafe_allow_html=True)
-            email = st.text_input("Corporate Email (อีเมลองค์กร)", placeholder="เช่น admin@betagro.com")
+            email = st.text_input("อีเมลผู้ใช้งาน (Email)", placeholder="เช่น admin@hrdd-toolkit.com")
             if email:
                 if email in WHITELIST:
                     if email not in st.session_state.user_db:
@@ -258,7 +259,7 @@ def check_password():
                     st.form_submit_button("LOGIN") 
             else:
                 st.form_submit_button("ตรวจสอบสิทธิ์")
-                st.caption("💡 **คำแนะนำ:** กรุณากรอกอีเมลองค์กรเพื่อตรวจสอบสิทธิ์ (อีเมลทดสอบระบบ: admin@betagro.com)")
+                st.caption("💡 **คำแนะนำ:** กรุณากรอกอีเมลเพื่อตรวจสอบสิทธิ์ (อีเมลทดสอบระบบ: admin@hrdd-toolkit.com)")
     return False
 
 if not check_password(): st.stop()
@@ -273,16 +274,16 @@ st.markdown("""
     <div class="premium-banner">
         <div class="logo-wrapper">
             <svg width="65" height="65" viewBox="0 0 100 100">
-                <circle cx="36" cy="38" r="23" fill="#005B31"/>
-                <circle cx="64" cy="38" r="23" fill="#005B31"/>
-                <circle cx="50" cy="62" r="23" fill="#005B31"/>
-                <path d="M 50,42 Q 54,54 62,60 Q 50,56 38,60 Q 46,54 50,42 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="50" cy="50" r="48" fill="#1B50A1"/>
+                <path d="M50,12 L80,26 L80,55 Q80,80 50,92 Q20,80 20,55 L20,26 Z" fill="#FFFFFF" opacity="0.12"/>
+                <text x="50" y="55" text-anchor="middle" font-family="Arial" font-weight="800" font-size="20" fill="#FFFFFF">HRDD</text>
+                <text x="50" y="68" text-anchor="middle" font-family="Arial" font-weight="600" font-size="9" fill="#FFD700">TOOLKIT</text>
             </svg>
-            <div class="typography-logo">BETAGRO</div>
+            <div class="typography-logo">HRDD</div>
         </div>
         <div class="banner-text">
-            <div class="hero-title-eng">BETAGRO STRATEGIC HRDD TOOLKIT</div>
-            <div class="hero-title-thai">ระบบจำลองการบริหารจัดการสิทธิมนุษยชนอัจฉริยะ (HRDD Simulation)</div>
+            <div class="hero-title-eng">HRDD-Toolkit: ระบบบริหารจัดการสิทธิมนุษยชนอัจฉริยะ</div>
+            <div class="hero-title-thai">Human Rights Due Diligence · Digital Assessment Platform</div>
             <div class="hero-subtitle">Smart Assessment Systems & Real-time Data Analytics</div>
         </div>
     </div>
