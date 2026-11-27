@@ -230,7 +230,7 @@ def check_password():
         """, unsafe_allow_html=True)
         with st.form("login_form"):
             st.markdown("<h4 style='color: #005B31; text-align: center; margin-bottom: 20px; font-weight: 600;'>🔒 ระบบประเมิน HRDD อัจฉริยะ (Simulation)</h4>", unsafe_allow_html=True)
-            email = st.text_input("อีเมลผู้ใช้งาน (Email)", placeholder="เช่น admin@hrdd-toolkit.com")
+            email = st.text_input("อีเมลผู้ใช้งาน (Email)", placeholder="เช่น hrdd-toolkit@gmail.com")
             if email:
                 if email in WHITELIST:
                     if email not in st.session_state.user_db:
@@ -259,7 +259,7 @@ def check_password():
                     st.form_submit_button("LOGIN") 
             else:
                 st.form_submit_button("ตรวจสอบสิทธิ์")
-                st.caption("💡 **คำแนะนำ:** กรุณากรอกอีเมลเพื่อตรวจสอบสิทธิ์ (อีเมลทดสอบระบบ: admin@hrdd-toolkit.com)")
+                st.caption("💡 **คำแนะนำ:** กรุณากรอกอีเมลเพื่อตรวจสอบสิทธิ์ (อีเมลทดสอบระบบ: hrdd-toolkit@gmail.com)")
     return False
 
 if not check_password(): st.stop()
