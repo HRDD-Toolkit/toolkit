@@ -5,9 +5,11 @@ import gspread
 from datetime import datetime, timedelta
 import altair as alt
 
+st.set_page_config(page_title="HRDD-Toolkit", page_icon="🛡️", layout="wide")
+
 # ==========================================
 # --- 1. SETTING UP THE PAGE ---
-# ========================================== 
+# ==========================================
 st.markdown("""
 <style>
     /* แก้ไขส่วน Header/Hero ให้ยืดหยุ่นตามหน้าจอ */
